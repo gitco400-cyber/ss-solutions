@@ -112,12 +112,25 @@ Deno.serve(async (request) => {
         messages,
       }),
     })
-    if (!upstream.ok) return reply(502, { ok: false, error: 'upstream' }, origin)
+    if (!upstream.ok) {
+      // Log only Anthropic's response details; never log request headers or the API key.
+      const errorBody = await upstream.text()
+      console.error('Anthropic API request failed', {
+        status: upstream.status,
+        statusText: upstream.statusText,
+        response: errorBody.slice(0, 1200),
+      })
+      return reply(502, { ok: false, error: 'upstream' }, origin)
+    }
     const data = await upstream.json()
     const text = (data.content ?? []).filter((b: { type: string }) => b.type === 'text').map((b: { text: string }) => b.text).join('\n').trim()
     if (!text) return reply(502, { ok: false, error: 'empty' }, origin)
     return reply(200, { ok: true, reply: text }, origin)
-  } catch {
+  } catch (error) {
+    const safeError = error instanceof Error
+      ? { name: error.name, message: error.message.slice(0, 500) }
+      : { message: 'Unknown runtime error' }
+    console.error('AI assistant runtime error', safeError)
     return reply(502, { ok: false, error: 'upstream' }, origin)
   }
 })
