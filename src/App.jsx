@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { siteConfig } from './config/site.js'
 import AnalyticsConsent from './components/AnalyticsConsent.jsx'
+import AssistantChat from './components/AssistantChat.jsx'
 import Footer from './components/Footer.jsx'
 import Header from './components/Header.jsx'
 import ProjectCard from './components/ProjectCard.jsx'
@@ -484,6 +485,7 @@ function App() {
       </main>
       <Footer analyticsEnabled={isSupabaseConfigured} socialLinks={socialLinks} tagline={content.footer_tagline} />
       <AnalyticsConsent />
+      <AssistantChat />
       {whatsapp && <SocialLinks className="floating-whatsapp" links={[whatsapp]} />}
     </>
   )
