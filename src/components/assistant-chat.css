@@ -1,4 +1,4 @@
-.assistant { position: fixed; right: 18px; bottom: 18px; z-index: 60; font-family: inherit; }
+.assistant { position: fixed; right: 18px; bottom: 88px; z-index: 60; font-family: inherit; }
 .assistant-fab { width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--accent-gradient); color: #06201a; display: grid; place-items: center; cursor: pointer; box-shadow: var(--glass-shadow); }
 :root[data-theme="light"] .assistant-fab { color: #fff; }
 .assistant-panel { position: absolute; right: 0; bottom: 66px; width: min(380px, calc(100vw - 36px)); height: min(560px, calc(100vh - 110px)); display: flex; flex-direction: column; background: var(--glass-surface-strong); color: var(--text); border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: var(--glass-shadow), var(--glass-inset); backdrop-filter: blur(18px); overflow: hidden; }
@@ -17,3 +17,8 @@
 .assistant-form button { width: 42px; border-radius: 12px; border: 0; background: var(--teal); color: #06201a; cursor: pointer; display: grid; place-items: center; }
 :root[data-theme="light"] .assistant-form button { color: #fff; }
 .assistant-form button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Keep the AI assistant above the floating WhatsApp shortcut. */
+@media (max-width: 640px) {
+  .assistant { right: 16px; bottom: 82px; }
+}
