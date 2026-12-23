@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, CheckCircle2, CircleDot, Database, FileText, Globe2, Languages, ShieldCheck, Sparkles, Wrench } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CheckCircle2, CircleDot, Database, FileText, ShieldCheck, Sparkles } from 'lucide-react'
 import './project-details.css'
 
 const projectDetails = {
@@ -51,13 +51,13 @@ const projectDetails = {
 
 function ProjectDetails({ projectId }) {
   const project = projectDetails[projectId]
-  if (!project) return <main className="project-detail-page"><a className="project-back-link" href="/#work"><ArrowLeft size={16} /> Back to SS Solutions</a><h1>Project not found</h1><p>This project page may have moved.</p></main>
+  if (!project) return <main className="project-detail-page"><a className="project-back-link" href={`${import.meta.env.BASE_URL}#work`}><ArrowLeft size={16} /> Back to SS Solutions</a><h1>Project not found</h1><p>This project page may have moved.</p></main>
   const Icon = project.icon
   return (
     <main className={`project-detail-page detail-${project.accent}`}>
       <div className="project-detail-topbar">
-        <a className="project-detail-brand" href="/#home"><span className="project-brand-mark">SS</span><span>SS SOLUTIONS<small>SOFTWARE & DIGITAL</small></span></a>
-        <a className="project-back-link" href="/#work"><ArrowLeft size={16} /> All projects</a>
+        <a className="project-detail-brand" href={`${import.meta.env.BASE_URL}#home`}><span className="project-brand-mark">SS</span><span>SS SOLUTIONS<small>SOFTWARE & DIGITAL</small></span></a>
+        <a className="project-back-link" href={`${import.meta.env.BASE_URL}#work`}><ArrowLeft size={16} /> All projects</a>
       </div>
       <section className="project-detail-hero">
         <div className="project-detail-copy">
@@ -66,7 +66,7 @@ function ProjectDetails({ projectId }) {
           <h1>{project.title}</h1>
           <p className="project-detail-intro">{project.intro}</p>
           <p className="project-detail-description">{project.description}</p>
-          <a className="project-detail-back-button" href="/#work"><ArrowLeft size={16} /> Back to all projects</a>
+          <a className="project-detail-back-button" href={`${import.meta.env.BASE_URL}#work`}><ArrowLeft size={16} /> Back to all projects</a>
         </div>
         <div className="project-detail-art" aria-hidden="true">
           <div className="detail-art-glow" />
@@ -90,7 +90,7 @@ function ProjectDetails({ projectId }) {
         <div className="detail-stack-list">{project.stack.map((item) => <span key={item}><CheckCircle2 size={15} />{item}</span>)}</div>
         <p className="detail-project-note"><ShieldCheck size={17} />{project.note}</p>
       </section>
-      <footer className="project-detail-footer"><a className="project-detail-brand" href="/#home"><span className="project-brand-mark">SS</span><span>SS SOLUTIONS<small>SOFTWARE & DIGITAL</small></span></a><a href="/#work">Explore other projects <ArrowUpRight size={15} /></a><span>© {new Date().getFullYear()} SS Solutions</span></footer>
+      <footer className="project-detail-footer"><a className="project-detail-brand" href={`${import.meta.env.BASE_URL}#home`}><span className="project-brand-mark">SS</span><span>SS SOLUTIONS<small>SOFTWARE & DIGITAL</small></span></a><a href={`${import.meta.env.BASE_URL}#work`}>Explore other projects <ArrowUpRight size={15} /></a><span>© {new Date().getFullYear()} SS Solutions</span></footer>
     </main>
   )
 }
