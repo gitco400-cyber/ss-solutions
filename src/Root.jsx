@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import App from './App.jsx'
 import AdminApp from './components/AdminApp.jsx'
 import ProjectDetails from './components/ProjectDetails.jsx'
@@ -15,6 +15,16 @@ function Root() {
       }
     } catch { /* Storage may be unavailable. */ }
   }, [])
+
+  useLayoutEffect(() => {
+    if (!projectMatch) return
+    // Hash navigation can preserve the previous page's scroll offset.
+    // Reset before the project page paints so every detail page starts at the top.
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    document.documentElement.scrollTop = 0
+    document.body.scrollTop = 0
+    requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }))
+  }, [route])
 
   useEffect(() => {
     const handleHashChange = () => setRoute(window.location.hash)
