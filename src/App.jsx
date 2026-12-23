@@ -45,34 +45,22 @@ const services = [
 
 const projects = [
   {
-    number: '01',
-    id: 'orbit-commerce',
-    is_demo: true,
-    title: 'Orbit Commerce',
-    category: 'E-commerce concept',
-    description: 'A refined storefront concept focused on product discovery, a calm shopping flow, and a mobile-first experience.',
-    type: 'commerce',
-    tags: ['Web design', 'Development'],
+    number: '01', id: 'pdf-studio-pro', title: 'PDF Studio Pro',
+    category: 'Windows desktop software', status: 'In Development',
+    description: 'An ambitious all-in-one PDF workspace for viewing, editing, annotating, converting, and managing documents.',
+    type: 'pdf', tags: ['Windows', 'PDF Editing', 'Document Tools'], is_demo: false,
   },
   {
-    number: '02',
-    id: 'northstar-insights',
-    is_demo: true,
-    title: 'Northstar Insights',
-    category: 'Analytics dashboard concept',
-    description: 'A clear, data-led dashboard concept that turns business metrics into a more approachable daily view.',
-    type: 'analytics',
-    tags: ['Product design', 'UI/UX'],
+    number: '02', id: 'data-management-utility', title: 'Data Management Utility',
+    category: 'Desktop utility', status: 'Personal Project',
+    description: 'A practical utility project focused on making everyday data handling and organization easier.',
+    type: 'data', tags: ['Data Management', 'Productivity', 'Utility'], is_demo: false,
   },
   {
-    number: '03',
-    id: 'forma-studio',
-    is_demo: true,
-    title: 'Forma Studio',
-    category: 'Creative portfolio concept',
-    description: 'A distinctive portfolio concept combining expressive art direction with a simple, considered browsing experience.',
-    type: 'studio',
-    tags: ['Branding', 'Web design'],
+    number: '03', id: 'spin-wheel-app', title: 'Spin Wheel App',
+    category: 'Android application', status: 'Personal Project',
+    description: 'A customizable spin wheel app for random picks, quick decisions, and interactive use.',
+    type: 'spin', tags: ['Android', 'Python', 'Interactive App'], is_demo: false,
   },
 ]
 
@@ -262,10 +250,10 @@ function App() {
 
           if (projectResult && projectOk) {
             const data = projectResult.value.data ?? []
-            setPublicProjects(data.map((project, index) => ({
+            setPublicProjects([...projects, ...data.filter((project) => !projects.some((featured) => featured.id === project.id)).map((project, index) => ({
               ...project,
-              number: String(index + 1).padStart(2, '0'),
-            })))
+              number: String(projects.length + index + 1).padStart(2, '0'),
+            }))])
           } else if (projectResult) errors.push('projects')
 
           if (socialResult && socialOk) setSocialLinks(socialResult.value.data ?? [])
@@ -424,16 +412,16 @@ function App() {
 
         <section className="work-section section-wrap section-space" id="work">
           <SectionHeading
-            eyebrow="03 / Selected concepts"
+            eyebrow="03 / Our projects"
             title={<>A glimpse of what <span className="gradient-text">we can create.</span></>}
             description={publicProjects.length > 0 && publicProjects.every((project) => project.is_demo)
-              ? 'These are demonstration projects created to illustrate our approach and capabilities. They are concepts—not real client projects.'
-              : 'Selected SS Solutions projects and demonstration concepts.'}
+              ? 'Explore the software and digital products we are building at SS Solutions.'
+              : 'A closer look at selected software, applications, and digital work from SS Solutions.'}
           />
           <div className="projects-grid">
             {publicProjects.map((project, index) => <ProjectCard key={project.id ?? project.number} {...project} index={index} />)}
           </div>
-          {publicProjects.some((project) => project.is_demo) && <p className="demo-disclaimer"><Sparkles size={14} aria-hidden="true" /> Demonstration concepts are not commissioned client work</p>}
+          
         </section>
 
         <section className="why-section section-wrap section-space" id="why-us">
