@@ -1,45 +1,41 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, FileText, Database, CircleDot } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 
-function ProjectVisual({ type }) {
-  if (type === 'commerce') {
-    return (
-      <div className="project-visual commerce-visual" aria-hidden="true">
-        <div className="mock-browser"><span /><span /><span /><i>ORBIT GOODS</i><b>MENU BAG (0)</b></div>
-        <div className="commerce-layout"><div><small>OBJECTS FOR EVERY DAY</small><strong>Find your<br />everyday.</strong><span>Thoughtful design, made to last.</span><i>EXPLORE COLLECTION ↗</i></div><div className="product-shape"><span /><b>O.</b></div></div>
-      </div>
-    )
+function ProjectVisual({ type, title }) {
+  const visuals = {
+    pdf: { Icon: FileText, label: 'PDF STUDIO PRO', sub: 'DOCUMENT WORKSPACE', code: 'EDIT  ·  CONVERT  ·  ORGANIZE' },
+    data: { Icon: Database, label: 'DATA UTILITY', sub: 'SMART DATA WORKSPACE', code: 'ORGANIZE  ·  MANAGE  ·  EXPORT' },
+    spin: { Icon: CircleDot, label: 'SPIN WHEEL', sub: 'MAKE EVERY CHOICE COUNT', code: 'ADD OPTIONS  ·  SPIN  ·  PICK' },
   }
-  if (type === 'analytics') {
-    return (
-      <div className="project-visual analytics-visual" aria-hidden="true">
-        <div className="dashboard-side"><b>N.</b><span>⌂</span><span>▤</span><span>◷</span><span>⚙</span></div>
-        <div className="dashboard-main"><div className="dashboard-head"><span>Good morning, Alex</span><i>MON, 18 NOV</i></div><small>OVERVIEW</small><strong>Your business at a glance.</strong><div className="dashboard-stats"><span>REVENUE<b>$24,680</b><i>+12.8%</i></span><span>ORDERS<b>1,284</b><i>+8.2%</i></span></div><div className="chart-area"><span /><span /><span /><span /><span /><span /><span /><i /></div></div>
-      </div>
-    )
-  }
+  const item = visuals[type] || visuals.pdf
+  const Icon = item.Icon
   return (
-    <div className="project-visual studio-visual" aria-hidden="true">
-      <div className="studio-top"><b>FORMA®</b><span>SELECTED WORK ABOUT ↗</span></div>
-      <div className="studio-title">MAKE<br /><em>ROOM</em><br />TO CREATE.</div>
-      <div className="studio-art"><span>F</span><i /></div>
-      <div className="studio-bottom"><span>INDEPENDENT CREATIVE STUDIO</span><span>SCROLL TO EXPLORE ↓</span></div>
+    <div className={`project-visual featured-project-visual ${type}-project-visual`} aria-hidden="true">
+      <div className="featured-visual-orb" />
+      <div className="featured-visual-window">
+        <div className="featured-visual-bar"><span /><span /><span /><i>{item.sub}</i></div>
+        <div className="featured-visual-content"><span className="featured-visual-icon"><Icon size={32} strokeWidth={1.4} /></span><b>{item.label}</b><small>{item.code}</small></div>
+      </div>
+      <span className="featured-visual-index">SS / {title.toUpperCase()}</span>
     </div>
   )
 }
 
-function ProjectCard({ number, title, category, description, type, tags = [], image_url: imageUrl, is_demo: isDemo = true, index }) {
+function ProjectCard({ id, number, title, category, description, type, tags = [], image_url: imageUrl, status = 'Project', index = 0 }) {
   return (
     <Reveal className="project-card" delay={index * 0.08}>
-      {imageUrl
-        ? <div className="project-visual project-image"><img alt={`${title} project preview`} loading="lazy" src={imageUrl} /></div>
-        : <ProjectVisual type={type} />}
-      <div className="project-meta"><span>{number} / {category}</span>{isDemo && <span className="demo-tag">DEMO CONCEPT</span>}</div>
-      <div className="project-info">
-        <div><h3>{title}</h3><p>{description}</p></div>
-        <span aria-hidden="true" className="project-link"><ArrowUpRight size={17} /></span>
-      </div>
-      <div className="project-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+      <a className="project-card-link" href={`#/projects/${id}`} aria-label={`View ${title} project details`}>
+        {imageUrl
+          ? <div className="project-visual project-image"><img alt={`${title} project preview`} loading="lazy" src={imageUrl} /></div>
+          : <ProjectVisual type={type} title={title} />}
+        <div className="project-meta"><span>{number} / {category}</span><span className={status === 'In Development' ? 'project-status is-progress' : 'project-status'}>{status}</span></div>
+        <div className="project-info">
+          <div><h3>{title}</h3><p>{description}</p></div>
+          <span aria-hidden="true" className="project-link"><ArrowUpRight size={17} /></span>
+        </div>
+        <div className="project-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+        <span className="project-card-cta">Explore project <ArrowUpRight size={14} /></span>
+      </a>
     </Reveal>
   )
 }
