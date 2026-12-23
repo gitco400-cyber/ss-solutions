@@ -252,7 +252,17 @@ function App() {
             const data = projectResult.value.data ?? []
             const slugify = (value = '') => String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
             const featuredProjects = projects.map((featured) => {
-              const saved = data.find((item) => item.id === featured.id || item.slug === featured.id || slugify(item.title) === featured.id)
+              const compactTitle = (value = '') => String(value).toLowerCase().replace(/[^a-z0-9]/g, '')
+              const saved = data.find((item) => {
+                const title = slugify(item.title)
+                const compact = compactTitle(item.title)
+                const aliases = featured.type === 'data'
+                  ? ['data-search-utility', 'data-management-utility']
+                  : featured.type === 'spin'
+                    ? ['spinwheelapp', 'spin-wheel-app']
+                    : ['pdf-studio-pro']
+                return item.id === featured.id || item.slug === featured.id || title === featured.id || aliases.includes(title) || aliases.includes(compact)
+              })
               return {
                 ...featured,
                 image_url: featured.image_url || saved?.image_url || saved?.imageUrl || saved?.screenshot_url || null,
