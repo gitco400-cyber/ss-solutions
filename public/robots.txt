@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ss-solutions.gitco400.workers.dev/sitemap.xml
