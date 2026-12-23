@@ -1,0 +1,98 @@
+import { ArrowLeft, ArrowUpRight, CheckCircle2, CircleDot, Database, FileText, Globe2, Languages, ShieldCheck, Sparkles, Wrench } from 'lucide-react'
+import './project-details.css'
+
+const projectDetails = {
+  'pdf-studio-pro': {
+    number: '01', title: 'PDF Studio Pro', category: 'Windows desktop software', status: 'In Development',
+    intro: 'One workspace for the documents you work with every day.',
+    description: 'PDF Studio Pro is an ambitious all-in-one desktop PDF solution being developed to bring essential document workflows together in one modern Windows application.',
+    icon: FileText, accent: 'pdf',
+    overview: 'The goal is to make PDF work feel simple and capable: open documents, make changes, add annotations, organize pages, and move between formats without relying on several separate tools.',
+    features: [
+      ['PDF viewing & editing', 'A focused document workspace for reading and editing PDF files.'],
+      ['Annotations & markup', 'Tools for highlighting, drawing, shapes, text notes, and review workflows.'],
+      ['Page management', 'Organize, rotate, reorder, extract, and manage document pages.'],
+      ['Document conversion', 'Planned conversion workflows for common office formats and PDF exports.'],
+      ['Multilingual typography', 'A broad font and language experience designed for documents used around the world.'],
+      ['Automatic updates', 'A built-in update experience is part of the product direction.'],
+    ],
+    stack: ['Windows Desktop', 'React', 'Vite', 'PDF tooling', 'Multilingual support'],
+    note: 'This project is actively being developed. Some capabilities shown here describe the product direction and are not represented as completed features.',
+  },
+  'data-management-utility': {
+    number: '02', title: 'Data Management Utility', category: 'Desktop utility', status: 'Personal Project',
+    intro: 'A practical tool for keeping everyday data work organized.',
+    description: 'A personal software project created to make data handling tasks more manageable through a dedicated utility workflow.',
+    icon: Database, accent: 'data',
+    overview: 'This project represents the practical side of software development: building focused tools that reduce repetitive work and make information easier to handle.',
+    features: [
+      ['Data organization', 'A dedicated place to work with and organize information.'],
+      ['Utility-first workflow', 'Designed around practical tasks rather than unnecessary complexity.'],
+      ['Productivity focus', 'A project built to make routine data work more straightforward.'],
+    ],
+    stack: ['Desktop Utility', 'Data Workflows', 'Productivity'],
+    note: 'This page is an overview of the project. Detailed technical specifications and feature documentation can be added as the project information is finalized.',
+  },
+  'spin-wheel-app': {
+    number: '03', title: 'Spin Wheel App', category: 'Android application', status: 'Personal Project',
+    intro: 'A simple, interactive way to make random picks.',
+    description: 'A custom spin wheel application designed for quick decisions, random selection, and a fun interactive experience.',
+    icon: CircleDot, accent: 'spin',
+    overview: 'The app focuses on a clear mobile experience where options can be brought together into a wheel and a spin makes the selection process engaging.',
+    features: [
+      ['Interactive spin wheel', 'A visual wheel experience for random selection.'],
+      ['Custom choices', 'A flexible concept for adding the options you want to choose between.'],
+      ['Mobile-first experience', 'Designed as an Android application with a touch-friendly interface.'],
+    ],
+    stack: ['Android', 'Python', 'Buildozer', 'Mobile UI'],
+    note: 'This page is a project overview. More screenshots, implementation details, and confirmed feature information can be added later.',
+  },
+}
+
+function ProjectDetails({ projectId }) {
+  const project = projectDetails[projectId]
+  if (!project) return <main className="project-detail-page"><a className="project-back-link" href="/#work"><ArrowLeft size={16} /> Back to SS Solutions</a><h1>Project not found</h1><p>This project page may have moved.</p></main>
+  const Icon = project.icon
+  return (
+    <main className={`project-detail-page detail-${project.accent}`}>
+      <div className="project-detail-topbar">
+        <a className="project-detail-brand" href="/#home"><span className="project-brand-mark">SS</span><span>SS SOLUTIONS<small>SOFTWARE & DIGITAL</small></span></a>
+        <a className="project-back-link" href="/#work"><ArrowLeft size={16} /> All projects</a>
+      </div>
+      <section className="project-detail-hero">
+        <div className="project-detail-copy">
+          <span className="project-detail-eyebrow">PROJECT {project.number} <i /> {project.category}</span>
+          <span className={`project-detail-status ${project.status === 'In Development' ? 'is-progress' : ''}`}>{project.status}</span>
+          <h1>{project.title}</h1>
+          <p className="project-detail-intro">{project.intro}</p>
+          <p className="project-detail-description">{project.description}</p>
+          <a className="project-detail-back-button" href="/#work"><ArrowLeft size={16} /> Back to all projects</a>
+        </div>
+        <div className="project-detail-art" aria-hidden="true">
+          <div className="detail-art-glow" />
+          <div className="detail-art-window">
+            <div className="detail-art-toolbar"><span /><span /><span /><i>SS / PROJECT WORKSPACE</i></div>
+            <div className="detail-art-center"><span><Icon size={62} strokeWidth={1.2} /></span><b>{project.title}</b><small>DESIGN · BUILD · IMPROVE</small></div>
+            <div className="detail-art-footer"><span>SS SOLUTIONS</span><span>PROJECT {project.number}</span></div>
+          </div>
+        </div>
+      </section>
+      <section className="project-detail-content">
+        <div className="detail-section-heading"><span>01 / OVERVIEW</span><h2>Built with a clear <em>purpose.</em></h2></div>
+        <div className="detail-overview"><p>{project.overview}</p><div className="detail-purpose-card"><Sparkles size={20} /><span>THE IDEA</span><strong>{project.intro}</strong></div></div>
+      </section>
+      <section className="project-detail-content detail-features-section">
+        <div className="detail-section-heading"><span>02 / KEY AREAS</span><h2>What it brings <em>together.</em></h2></div>
+        <div className="detail-feature-grid">{project.features.map(([title, description], index) => <article className="detail-feature" key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
+      </section>
+      <section className="project-detail-content detail-stack-section">
+        <div className="detail-section-heading"><span>03 / PROJECT DETAILS</span><h2>Tools & <em>direction.</em></h2></div>
+        <div className="detail-stack-list">{project.stack.map((item) => <span key={item}><CheckCircle2 size={15} />{item}</span>)}</div>
+        <p className="detail-project-note"><ShieldCheck size={17} />{project.note}</p>
+      </section>
+      <footer className="project-detail-footer"><a className="project-detail-brand" href="/#home"><span className="project-brand-mark">SS</span><span>SS SOLUTIONS<small>SOFTWARE & DIGITAL</small></span></a><a href="/#work">Explore other projects <ArrowUpRight size={15} /></a><span>© {new Date().getFullYear()} SS Solutions</span></footer>
+    </main>
+  )
+}
+
+export default ProjectDetails
