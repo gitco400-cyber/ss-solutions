@@ -70,11 +70,13 @@ function ProjectDetails({ projectId }) {
         </div>
         <div className="project-detail-art" aria-hidden="true">
           <div className="detail-art-glow" />
-          <div className="detail-art-window">
-            <div className="detail-art-toolbar"><span /><span /><span /><i>SS / PROJECT WORKSPACE</i></div>
-            <div className="detail-art-center"><span><Icon size={62} strokeWidth={1.2} /></span><b>{project.title}</b><small>DESIGN · BUILD · IMPROVE</small></div>
-            <div className="detail-art-footer"><span>SS SOLUTIONS</span><span>PROJECT {project.number}</span></div>
-          </div>
+          {projectId === 'pdf-studio-pro'
+            ? <img className="pdf-studio-detail-image" src={`${import.meta.env.BASE_URL}projects/pdf-studio-pro-preview.svg`} alt="PDF Studio Pro document editing workspace preview" />
+            : <div className="detail-art-window">
+                <div className="detail-art-toolbar"><span /><span /><span /><i>SS / PROJECT WORKSPACE</i></div>
+                <div className="detail-art-center"><span><Icon size={62} strokeWidth={1.2} /></span><b>{project.title}</b><small>DESIGN · BUILD · IMPROVE</small></div>
+                <div className="detail-art-footer"><span>SS SOLUTIONS</span><span>PROJECT {project.number}</span></div>
+              </div>}
         </div>
       </section>
       {projectId === 'data-management-utility' && (
