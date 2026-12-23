@@ -4,3 +4,7 @@
 .pdf-studio-detail-image{position:relative;display:block;width:min(100%,650px);height:auto;border:1px solid rgba(111,226,194,.2);border-radius:16px;box-shadow:0 30px 90px rgba(0,0,0,.45);transform:rotate(1.5deg)}
 
 .project-detail-preview-image{position:relative;display:block;width:min(100%,650px);height:auto;border:1px solid rgba(132,169,232,.24);border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.45);transform:rotate(-1deg)}.spin-detail-preview-image{width:min(100%,570px);border-color:rgba(223,145,190,.28);transform:rotate(1deg)}
+
+.project-detail-logo{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.22))}
+.project-detail-brand{gap:13px}
+.project-detail-footer .project-detail-logo{width:44px;height:44px;flex-basis:44px}
