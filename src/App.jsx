@@ -250,7 +250,7 @@ function App() {
 
           if (projectResult && projectOk) {
             const data = projectResult.value.data ?? []
-            setPublicProjects([...projects, ...data.filter((project) => !projects.some((featured) => featured.id === project.id)).map((project, index) => ({
+            setPublicProjects([...projects, ...data.filter((project) => !project.is_demo && !projects.some((featured) => featured.id === project.id)).map((project, index) => ({
               ...project,
               number: String(projects.length + index + 1).padStart(2, '0'),
             }))])
