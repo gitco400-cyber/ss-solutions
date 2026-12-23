@@ -1234,3 +1234,5 @@
   .label-bottom { animation: none; }
   .project-image img { will-change: auto; }
 }
+
+.projects-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.project-card{height:100%}.project-card-link{height:100%}.project-card-link:hover .project-visual{transform:translateY(-3px)}.project-visual{transition:transform .25s ease,border-color .25s ease}.project-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}.project-info{min-height:100px}.project-tags{min-height:24px}@media(max-width:900px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.projects-grid{grid-template-columns:1fr}.project-visual{height:220px}}
