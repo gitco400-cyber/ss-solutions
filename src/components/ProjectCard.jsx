@@ -22,11 +22,12 @@ function ProjectVisual({ type, title }) {
 }
 
 function ProjectCard({ id, number, title, category, description, type, tags = [], image_url: imageUrl, status = 'Project', index = 0 }) {
+  const previewImage = imageUrl || (type === 'data' ? `${import.meta.env.BASE_URL}projects/data-search-utility-classic.svg` : null)
   return (
     <Reveal className="project-card" delay={index * 0.08}>
       <a className="project-card-link" href={`#/projects/${id}`} aria-label={`View ${title} project details`}>
-        {imageUrl
-          ? <div className="project-visual project-image"><img alt={`${title} project preview`} loading="lazy" src={imageUrl} /></div>
+        {previewImage
+          ? <div className="project-visual project-image"><img alt={`${title} project preview`} loading="lazy" src={previewImage} /></div>
           : <ProjectVisual type={type} title={title} />}
         <div className="project-meta"><span>{number} / {category}</span><span className={status === 'In Development' ? 'project-status is-progress' : 'project-status'}>{status}</span></div>
         <div className="project-info">
