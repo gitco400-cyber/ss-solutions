@@ -25,6 +25,6 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
-    base: '/ss-solutions/',
+    base: '/',
   }
 })
