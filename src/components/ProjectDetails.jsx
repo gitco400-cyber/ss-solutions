@@ -77,16 +77,26 @@ function ProjectDetails({ projectId }) {
           </div>
         </div>
       </section>
+      {projectId === 'data-management-utility' && (
+        <section className="project-detail-gallery" aria-label="Data Search Utility interface screenshots">
+          <div className="detail-section-heading"><span>01 / INTERFACE GALLERY</span><h2>Two generations. <em>One utility.</em></h2></div>
+          <p className="project-gallery-intro">A look at the original desktop interface and the newer modern dark UI direction.</p>
+          <div className="project-screenshot-grid">
+            <figure><img src={`${import.meta.env.BASE_URL}projects/data-search-utility-classic.svg`} alt="Data Search Utility classic blue desktop interface showing Missing File Search and About dialog" loading="lazy" /><figcaption><strong>Classic desktop UI</strong><span>Data Search Utility 3.42.5 · Modern</span></figcaption></figure>
+            <figure><img src={`${import.meta.env.BASE_URL}projects/data-search-utility-modern.svg`} alt="Data Search Utility modern dark interface showing the Settings dashboard" loading="lazy" /><figcaption><strong>Modern dark UI</strong><span>Settings dashboard · PySide6 modern UX</span></figcaption></figure>
+          </div>
+        </section>
+      )}
       <section className="project-detail-content">
-        <div className="detail-section-heading"><span>01 / OVERVIEW</span><h2>Built with a clear <em>purpose.</em></h2></div>
+        <div className="detail-section-heading"><span>02 / OVERVIEW</span><h2>Built with a clear <em>purpose.</em></h2></div>
         <div className="detail-overview"><p>{project.overview}</p><div className="detail-purpose-card"><Sparkles size={20} /><span>THE IDEA</span><strong>{project.intro}</strong></div></div>
       </section>
       <section className="project-detail-content detail-features-section">
-        <div className="detail-section-heading"><span>02 / KEY AREAS</span><h2>What it brings <em>together.</em></h2></div>
+        <div className="detail-section-heading"><span>03 / KEY AREAS</span><h2>What it brings <em>together.</em></h2></div>
         <div className="detail-feature-grid">{project.features.map(([title, description], index) => <article className="detail-feature" key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
       </section>
       <section className="project-detail-content detail-stack-section">
-        <div className="detail-section-heading"><span>03 / PROJECT DETAILS</span><h2>Tools & <em>direction.</em></h2></div>
+        <div className="detail-section-heading"><span>04 / PROJECT DETAILS</span><h2>Tools & <em>direction.</em></h2></div>
         <div className="detail-stack-list">{project.stack.map((item) => <span key={item}><CheckCircle2 size={15} />{item}</span>)}</div>
         <p className="detail-project-note"><ShieldCheck size={17} />{project.note}</p>
       </section>
