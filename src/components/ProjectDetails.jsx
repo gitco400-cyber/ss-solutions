@@ -56,7 +56,7 @@ function ProjectDetails({ projectId }) {
   return (
     <main className={`project-detail-page detail-${project.accent}`}>
       <div className="project-detail-topbar">
-        <a className="project-detail-brand" href={`${import.meta.env.BASE_URL}#home`}><span className="project-brand-mark">SS</span><span>SS SOLUTIONS<small>SOFTWARE & DIGITAL</small></span></a>
+        <a className="project-detail-brand" href={`${import.meta.env.BASE_URL}#home`}><img className="project-detail-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="SS Solutions logo" /><span>SS SOLUTIONS<small>SOFTWARE & DIGITAL</small></span></a>
         <a className="project-back-link" href={`${import.meta.env.BASE_URL}#work`}><ArrowLeft size={16} /> All projects</a>
       </div>
       <section className="project-detail-hero">
