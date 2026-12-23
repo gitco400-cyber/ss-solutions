@@ -250,10 +250,21 @@ function App() {
 
           if (projectResult && projectOk) {
             const data = projectResult.value.data ?? []
-            setPublicProjects([...projects, ...data.filter((project) => !project.is_demo && !projects.some((featured) => featured.id === project.id)).map((project, index) => ({
-              ...project,
-              number: String(projects.length + index + 1).padStart(2, '0'),
-            }))])
+            const slugify = (value = '') => String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+            const featuredProjects = projects.map((featured) => {
+              const saved = data.find((item) => item.id === featured.id || item.slug === featured.id || slugify(item.title) === featured.id)
+              return {
+                ...featured,
+                image_url: featured.image_url || saved?.image_url || saved?.imageUrl || saved?.screenshot_url || null,
+              }
+            })
+            const additionalProjects = data
+              .filter((project) => !project.is_demo && !projects.some((featured) => featured.id === project.id || featured.id === project.slug || featured.id === slugify(project.title)))
+              .map((project, index) => ({
+                ...project,
+                number: String(projects.length + index + 1).padStart(2, '0'),
+              }))
+            setPublicProjects([...featuredProjects, ...additionalProjects])
           } else if (projectResult) errors.push('projects')
 
           if (socialResult && socialOk) setSocialLinks(socialResult.value.data ?? [])
