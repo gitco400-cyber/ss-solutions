@@ -72,7 +72,11 @@ function ProjectDetails({ projectId }) {
           <div className="detail-art-glow" />
           {projectId === 'pdf-studio-pro'
             ? <img className="pdf-studio-detail-image" src={`${import.meta.env.BASE_URL}projects/pdf-studio-pro-preview.svg`} alt="PDF Studio Pro document editing workspace preview" />
-            : <div className="detail-art-window">
+            : projectId === 'data-management-utility'
+              ? <img className="project-detail-preview-image" src={`${import.meta.env.BASE_URL}projects/data-management-utility-preview.svg`} alt="Data Management Utility data search and file comparison dashboard preview" />
+              : projectId === 'spin-wheel-app'
+                ? <img className="project-detail-preview-image spin-detail-preview-image" src={`${import.meta.env.BASE_URL}projects/spin-wheel-app-preview.svg`} alt="Spin Wheel App colorful interactive choice wheel preview" />
+                : <div className="detail-art-window">
                 <div className="detail-art-toolbar"><span /><span /><span /><i>SS / PROJECT WORKSPACE</i></div>
                 <div className="detail-art-center"><span><Icon size={62} strokeWidth={1.2} /></span><b>{project.title}</b><small>DESIGN · BUILD · IMPROVE</small></div>
                 <div className="detail-art-footer"><span>SS SOLUTIONS</span><span>PROJECT {project.number}</span></div>
