@@ -197,7 +197,7 @@ function App() {
   const [publicProjects, setPublicProjects] = useState(projects)
   const [socialLinks, setSocialLinks] = useState(() => getDefaultSocialLinks(siteConfig))
   const [content, setContent] = useState(defaultContent)
-  const [seo, setSeo] = useState({ title: 'SS Solutions — Software & Digital', description: siteConfig.tagline })
+  const [seo, setSeo] = useState({ title: 'SS Solutions | PDF Studio Pro — All-in-One PDF Editor', description: siteConfig.tagline })
   const [syncInfo, setSyncInfo] = useState({
     loading: isSupabaseConfigured,
     refreshing: false,
@@ -288,7 +288,7 @@ function App() {
               seo: Object.hasOwn(settings, 'seo'),
             }
             setContent({ ...defaultContent, ...(settings.site_content ?? {}) })
-            setSeo({ title: 'SS Solutions — Software & Digital', description: siteConfig.tagline, ...(settings.seo ?? {}) })
+            setSeo({ title: 'SS Solutions | PDF Studio Pro — All-in-One PDF Editor', description: siteConfig.tagline, ...(settings.seo ?? {}) })
           } else if (settingsResult) errors.push('settings')
 
           setSyncInfo((current) => ({
