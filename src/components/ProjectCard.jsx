@@ -24,7 +24,7 @@ function ProjectVisual({ type, title }) {
 
 function ProjectCard({ id, number, title, category, description, type, tags = [], image_url: imageUrl, status = 'Project', index = 0 }) {
   const [imageFailed, setImageFailed] = useState(false)
-  const previewImage = type === 'pdf' ? `${import.meta.env.BASE_URL}projects/pdf-studio-pro-preview.svg` : type === 'data' ? `${import.meta.env.BASE_URL}projects/data-management-utility-preview.svg` : type === 'spin' ? `${import.meta.env.BASE_URL}projects/spin-wheel-app-preview.svg` : imageUrl
+  const previewImage = type === 'pdf' ? `${import.meta.env.BASE_URL}projects/pdf-studio-pro-preview.jpg` : type === 'data' ? `${import.meta.env.BASE_URL}projects/data-management-utility-preview.svg` : type === 'spin' ? `${import.meta.env.BASE_URL}projects/spin-wheel-app-preview.svg` : imageUrl
   return (
     <Reveal className="project-card" delay={index * 0.08}>
       <a className="project-card-link" href={`#/projects/${id}`} aria-label={`View ${title} project details`}>
