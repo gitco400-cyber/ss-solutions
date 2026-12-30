@@ -261,28 +261,43 @@ function App() {
           if (projectResult && projectOk) {
             const data = projectResult.value.data ?? []
             const slugify = (value = '') => String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+            const matchedProjectIds = new Set()
             const featuredProjects = projects.map((featured) => {
               const compactTitle = (value = '') => String(value).toLowerCase().replace(/[^a-z0-9]/g, '')
+              const aliases = featured.type === 'data'
+                ? ['data-search-utility', 'data-management-utility']
+                : featured.type === 'spin'
+                  ? ['spinwheelapp', 'spin-wheel-app']
+                  : ['pdf-studio-pro']
               const saved = data.find((item) => {
                 const title = slugify(item.title)
                 const compact = compactTitle(item.title)
-                const aliases = featured.type === 'data'
-                  ? ['data-search-utility', 'data-management-utility']
-                  : featured.type === 'spin'
-                    ? ['spinwheelapp', 'spin-wheel-app']
-                    : ['pdf-studio-pro']
-                return item.id === featured.id || item.slug === featured.id || title === featured.id || aliases.includes(title) || aliases.includes(compact)
+                const matches = item.id === featured.id
+                  || item.slug === featured.id
+                  || title === featured.id
+                  || aliases.includes(title)
+                  || aliases.includes(compact)
+                  || item.type === featured.type
+                if (matches) matchedProjectIds.add(item.id)
+                return matches
               })
-              return {
+              return saved ? {
                 ...featured,
-                image_url: featured.image_url || saved?.image_url || saved?.imageUrl || saved?.screenshot_url || null,
-              }
+                title: saved.title || featured.title,
+                category: saved.category || featured.category,
+                description: saved.description || featured.description,
+                type: saved.type || featured.type,
+                tags: Array.isArray(saved.tags) ? saved.tags : featured.tags,
+                image_url: saved.image_url || null,
+                is_demo: Boolean(saved.is_demo),
+              } : featured
             })
             const additionalProjects = data
-              .filter((project) => !project.is_demo && !projects.some((featured) => featured.id === project.id || featured.id === project.slug || featured.id === slugify(project.title)))
+              .filter((project) => !project.is_demo && !matchedProjectIds.has(project.id))
               .map((project, index) => ({
                 ...project,
                 number: String(projects.length + index + 1).padStart(2, '0'),
+                status: project.status || 'Project',
               }))
             setPublicProjects([...featuredProjects, ...additionalProjects])
           } else if (projectResult) errors.push('projects')
