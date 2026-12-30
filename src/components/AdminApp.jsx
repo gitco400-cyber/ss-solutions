@@ -280,7 +280,7 @@ function AdminApp() {
           type: editor.record.type || 'studio',
           tags: String(editor.record.tags ?? '').split(',').map((tag) => tag.trim()).filter(Boolean),
           image_url: editor.record.image_url || null,
-          project_url: editor.record.project_url?.trim() || null,
+          ...(editor.record.project_url?.trim() ? { project_url: editor.record.project_url.trim() } : {}),
           is_published: Boolean(editor.record.is_published),
           is_demo: Boolean(editor.record.is_demo),
           sort_order: Number(editor.record.sort_order) || records.projects.length + 1,
