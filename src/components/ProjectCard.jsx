@@ -23,12 +23,12 @@ function ProjectVisual({ type, title }) {
   )
 }
 
-function ProjectCard({ id, number, title, category, description, type, tags = [], image_url: imageUrl, project_url: projectUrl, status = 'Project', index = 0 }) {
+function ProjectCard({ id, number, title, category, description, type, tags = [], image_url: imageUrl, project_url: projectUrl, status = 'Project', viewMode = 'grid', index = 0 }) {
   const [imageFailed, setImageFailed] = useState(false)
   const fallbackPreview = type === 'pdf' ? `${import.meta.env.BASE_URL}projects/pdf-studio-pro-preview.svg` : type === 'data' ? `${import.meta.env.BASE_URL}projects/data-management-utility-preview.svg` : type === 'spin' ? `${import.meta.env.BASE_URL}projects/spin-wheel-app-preview.svg` : null
   const previewImage = imageUrl || fallbackPreview
   return (
-    <Reveal className="project-card" delay={index * 0.08}>
+    <Reveal className={`project-card${viewMode === 'details' ? ' project-card-details' : ''}`} delay={index * 0.08}>
       <a className="project-card-link" href={`#/projects/${id}`} aria-label={`View ${title} project details`}>
         {previewImage && !imageFailed
           ? <div className="project-visual project-image"><img alt={`${title} project preview`} loading="lazy" onError={() => setImageFailed(true)} src={previewImage} /></div>
