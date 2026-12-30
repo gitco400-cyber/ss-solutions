@@ -70,7 +70,6 @@ function ProjectDetails({ projectId }) {
         if (active) setSavedProject({ id: projectId, data })
       } catch {
         if (active) setSavedProject({ id: projectId, data: null })
-      } finally {
       }
     }
     void loadProject()
