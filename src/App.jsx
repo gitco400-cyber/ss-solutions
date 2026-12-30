@@ -51,13 +51,19 @@ const projects = [
     type: 'pdf', tags: ['Windows', 'PDF Editing', 'Document Tools'], is_demo: false,
   },
   {
-    number: '02', id: 'data-management-utility', title: 'Data Management Utility',
+    number: '02', id: 'pdf-studio-pro-web', title: 'PDF Studio Pro — Web',
+    category: 'Web-based PDF software', status: 'Completed',
+    description: 'A browser-based PDF workspace developed by SS Solutions for viewing, annotating, organizing, and converting PDF documents.',
+    type: 'pdf-web', tags: ['Web Application', 'PDF Tools', 'Document Conversion'], is_demo: false,
+  },
+  {
+    number: '03', id: 'data-management-utility', title: 'Data Management Utility',
     category: 'Desktop utility', status: 'Personal Project',
     description: 'A practical utility project focused on making everyday data handling and organization easier.',
     type: 'data', tags: ['Data Management', 'Productivity', 'Utility'], is_demo: false,
   },
   {
-    number: '03', id: 'spin-wheel-app', title: 'Spin Wheel App',
+    number: '04', id: 'spin-wheel-app', title: 'Spin Wheel App',
     category: 'Android application', status: 'Personal Project',
     description: 'A customizable spin wheel app for random picks, quick decisions, and interactive use.',
     type: 'spin', tags: ['Android', 'Python', 'Interactive App'], is_demo: false,
@@ -288,6 +294,8 @@ function App() {
                 type: saved.type || featured.type,
                 tags: Array.isArray(saved.tags) ? saved.tags : featured.tags,
                 image_url: saved.image_url || null,
+                project_url: saved.project_url || null,
+                status: saved.status || featured.status,
                 is_demo: Boolean(saved.is_demo),
               } : featured
             })
@@ -297,6 +305,7 @@ function App() {
                 ...project,
                 number: String(projects.length + index + 1).padStart(2, '0'),
                 status: project.status || 'Project',
+                project_url: project.project_url || null,
               }))
             setPublicProjects([...featuredProjects, ...additionalProjects])
           } else if (projectResult) errors.push('projects')
