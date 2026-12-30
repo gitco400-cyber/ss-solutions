@@ -29,6 +29,7 @@ const trustedHeader = Deno.env.get('VISITOR_ANALYTICS_TRUSTED_IP_HEADER') ?? ''
 const ingressVerified = Deno.env.get('VISITOR_ANALYTICS_TRUSTED_IP_HEADER_VERIFIED') === 'true'
 const allowedOrigins = new Set([
   'https://gitco200-cyber.github.io',
+  'https://ss-solutions.gitco400.workers.dev',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
 ])
