@@ -1295,3 +1295,5 @@
     animation: christmas-snow-fall var(--snow-duration) linear var(--snow-delay) infinite !important;
   }
 }
+
+.project-card-live-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 12px 14px;padding:10px 13px;border:1px solid color-mix(in srgb,var(--teal) 42%,var(--line));border-radius:9px;color:var(--teal);background:color-mix(in srgb,var(--teal) 7%,transparent);font-size:10px;font-weight:650;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}.project-card-live-link:hover{transform:translateY(-2px);border-color:var(--teal);background:color-mix(in srgb,var(--teal) 13%,transparent)}.project-card-live-link:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
