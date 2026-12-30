@@ -122,6 +122,7 @@ function ProjectDetails({ projectId }) {
     intro: currentSavedProject.description || project.intro,
     overview: currentSavedProject.description || project.overview,
     image_url: currentSavedProject.image_url || project.image_url,
+    project_url: currentSavedProject.project_url || project.project_url || null,
   } : project
   const Icon = displayProject.icon
   return (
@@ -137,7 +138,10 @@ function ProjectDetails({ projectId }) {
           <h1>{displayProject.title}</h1>
           <p className="project-detail-intro">{displayProject.intro}</p>
           <p className="project-detail-description">{displayProject.description}</p>
-          <div className="project-detail-actions">{displayProject.project_url && <a className="project-detail-live-button" href={displayProject.project_url} rel="noopener noreferrer" target="_blank">Open web app <ArrowUpRight size={16} /></a>}<a className="project-detail-back-button" href={`${import.meta.env.BASE_URL}#work`}><ArrowLeft size={16} /> Back to all projects</a></div>
+          <div className="project-detail-actions">{(projectId === 'pdf-studio-pro-web' || displayProject.project_url) && (displayProject.project_url
+            ? <a className="project-detail-live-button" href={displayProject.project_url} rel="noopener noreferrer" target="_blank">Open Web App <ArrowUpRight size={16} /></a>
+            : <span aria-disabled="true" className="project-detail-live-button is-unavailable" title="The web app link will be added after publishing">Open Web App <ArrowUpRight size={16} /></span>
+          )}<a className="project-detail-back-button" href={`${import.meta.env.BASE_URL}#work`}><ArrowLeft size={16} /> Back to all projects</a></div>
         </div>
         <div className="project-detail-art" aria-hidden="true">
           <div className="detail-art-glow" />
