@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   clearAnalyticsIdentity,
-  getAnalyticsVisitorId,
+  getOrCreateAnalyticsVisitorId,
   readAnalyticsConsent,
   recordCurrentVisit,
   registerAnalyticsConsent,
@@ -39,8 +39,7 @@ function AnalyticsConsent() {
     let active = true
     async function recordVisit() {
       try {
-        const visitorId = getAnalyticsVisitorId()
-        if (!visitorId) throw new Error('Visitor ID is unavailable.')
+        const visitorId = getOrCreateAnalyticsVisitorId()
         await registerAnalyticsConsent(visitorId)
         if (active) await recordCurrentVisit()
       } catch {
