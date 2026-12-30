@@ -289,8 +289,9 @@ function AdminApp() {
       const query = isNew
         ? supabase.from(isProject ? 'projects' : 'services').insert(payload)
         : supabase.from(isProject ? 'projects' : 'services').update(payload).eq('id', editor.record.id)
-      const { error } = await query
+      const { data: savedRecord, error } = await query.select('id').maybeSingle()
       if (error) throw error
+      if (!savedRecord) throw new Error('The record no longer exists. Refresh the dashboard and try again.')
       databaseSaved = true
       if (isProject || editor.kind === 'service') notifyPublicSiteChanged(isProject ? 'projects' : 'services')
 
@@ -356,8 +357,9 @@ function AdminApp() {
     recordActionLocks.current.add(lockKey)
     if (isProject) setProjectActions((current) => new Set(current).add(id))
     try {
-      const { error } = await supabase.from(table).update(updates).eq('id', id)
+      const { data: updatedRecord, error } = await supabase.from(table).update(updates).eq('id', id).select('id').maybeSingle()
       if (error) throw error
+      if (!updatedRecord) throw new Error('The record no longer exists. Refresh the dashboard and try again.')
       if (isProject || table === 'services') notifyPublicSiteChanged(isProject ? 'projects' : 'services')
       notify(message)
       await fetchDashboard()
@@ -365,7 +367,6 @@ function AdminApp() {
       notify('The change could not be saved. Please try again.', 'error')
     } finally {
       if (isProject) {
-        recordActionLocks.current.delete(lockKey)
         setProjectActions((current) => {
           const next = new Set(current)
           next.delete(id)
@@ -384,8 +385,9 @@ function AdminApp() {
     recordActionLocks.current.add(lockKey)
     if (isProject) setProjectActions((current) => new Set(current).add(id))
     try {
-      const { error } = await supabase.from(table).delete().eq('id', id)
+      const { data: deletedRecord, error } = await supabase.from(table).delete().eq('id', id).select('id').maybeSingle()
       if (error) throw error
+      if (!deletedRecord) throw new Error('The record no longer exists. Refresh the dashboard and try again.')
       if (isProject || table === 'services' || table === 'social_links') {
         notifyPublicSiteChanged(isProject ? 'projects' : table === 'services' ? 'services' : 'socialLinks')
       }
