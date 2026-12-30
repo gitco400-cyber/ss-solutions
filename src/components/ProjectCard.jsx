@@ -8,7 +8,7 @@ function ProjectVisual({ type, title }) {
     data: { Icon: Database, label: 'DATA UTILITY', sub: 'SMART DATA WORKSPACE', code: 'ORGANIZE  ·  MANAGE  ·  EXPORT' },
     spin: { Icon: CircleDot, label: 'SPIN WHEEL', sub: 'MAKE EVERY CHOICE COUNT', code: 'ADD OPTIONS  ·  SPIN  ·  PICK' },
   }
-  const item = visuals[type] || visuals.pdf
+  const item = visuals[type] || { Icon: FileText, label: title.toUpperCase(), sub: 'PROJECT WORKSPACE', code: 'DESIGN  ·  BUILD  ·  IMPROVE' }
   const Icon = item.Icon
   return (
     <div className={`project-visual featured-project-visual ${type}-project-visual`} aria-hidden="true">
