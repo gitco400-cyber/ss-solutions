@@ -77,13 +77,15 @@ function ProjectDetails({ projectId }) {
     let active = true
     async function loadProject() {
       try {
-        const { data, error } = await supabase
+        const { data: publishedProjects, error } = await supabase
           .from('projects')
           .select('id, title, category, description, type, tags, image_url, project_url, is_published')
-          .eq('id', projectId)
           .eq('is_published', true)
-          .maybeSingle()
         if (error) throw error
+        const slugify = (value = '') => String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+        const data = (publishedProjects ?? []).find((item) =>
+          item.id === projectId || slugify(item.title) === projectId
+        ) ?? null
         if (active) setSavedProject({ id: projectId, data })
       } catch {
         if (active) setSavedProject({ id: projectId, data: null })
