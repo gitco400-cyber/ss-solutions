@@ -21,6 +21,23 @@ const projectDetails = {
     stack: ['Windows Desktop', 'React', 'Vite', 'PDF tooling', 'Multilingual support'],
     note: 'This project is actively being developed. Some capabilities shown here describe the product direction and are not represented as completed features.',
   },
+  'pdf-studio-pro-web': {
+    number: '02', title: 'PDF Studio Pro — Web', category: 'Web-based PDF software', status: 'Completed',
+    intro: 'A complete PDF workspace, available right in your browser.',
+    description: 'PDF Studio Pro Web is the browser-based edition developed by SS Solutions. It brings PDF viewing, annotations, page organization, and document conversion workflows together in one responsive web application.',
+    icon: FileText, accent: 'pdf',
+    overview: 'Built as a separate web project from the Windows desktop edition, PDF Studio Pro Web lets users work with PDF documents through a modern browser-based interface without installing a desktop application.',
+    features: [
+      ['PDF viewing', 'Open and read PDF documents in a focused browser workspace.'],
+      ['Annotations', 'Add highlights, drawings, shapes, and text notes to documents.'],
+      ['Page organization', 'Reorder, rotate, and manage pages in a document.'],
+      ['Document conversion', 'Use integrated conversion workflows for supported document formats.'],
+      ['OCR support', 'Extract text from scanned documents with multilingual OCR workflows.'],
+      ['Local-first document handling', 'Work with document files through the web application without presenting it as the Windows desktop edition.'],
+    ],
+    stack: ['Web Application', 'React', 'Vite', 'PDF.js', 'Conversion Worker', 'OCR'],
+    note: 'This is the web application project. The Windows desktop edition is listed separately as its own in-development project.',
+  },
   'data-management-utility': {
     number: '02', title: 'Data Management Utility', category: 'Desktop utility', status: 'Personal Project',
     intro: 'A practical tool for keeping everyday data work organized.',
@@ -62,7 +79,7 @@ function ProjectDetails({ projectId }) {
       try {
         const { data, error } = await supabase
           .from('projects')
-          .select('id, title, category, description, type, tags, image_url, is_published')
+          .select('id, title, category, description, type, tags, image_url, project_url, is_published')
           .eq('id', projectId)
           .eq('is_published', true)
           .maybeSingle()
@@ -118,7 +135,7 @@ function ProjectDetails({ projectId }) {
           <h1>{displayProject.title}</h1>
           <p className="project-detail-intro">{displayProject.intro}</p>
           <p className="project-detail-description">{displayProject.description}</p>
-          <a className="project-detail-back-button" href={`${import.meta.env.BASE_URL}#work`}><ArrowLeft size={16} /> Back to all projects</a>
+          <div className="project-detail-actions">{displayProject.project_url && <a className="project-detail-live-button" href={displayProject.project_url} rel="noopener noreferrer" target="_blank">Open web app <ArrowUpRight size={16} /></a>}<a className="project-detail-back-button" href={`${import.meta.env.BASE_URL}#work`}><ArrowLeft size={16} /> Back to all projects</a></div>
         </div>
         <div className="project-detail-art" aria-hidden="true">
           <div className="detail-art-glow" />
