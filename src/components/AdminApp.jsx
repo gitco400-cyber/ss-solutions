@@ -421,7 +421,12 @@ function AdminApp() {
     event.preventDefault()
     if (!socialDraft) return
     const normalizedPlatform = socialDraft.platform.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-')
+    const label = socialDraft.label.trim()
     const value = socialDraft.value.trim()
+    if (normalizedPlatform.length < 2 || label.length < 2) {
+      notify('Enter a platform key and display name with at least 2 characters.', 'error')
+      return
+    }
     if (socialDraft.enabled && !getSocialHref(normalizedPlatform, value)) {
       notify('Enter a valid phone number, email address, or secure HTTPS URL for this platform.', 'error')
       return
@@ -429,7 +434,7 @@ function AdminApp() {
 
     setSaving(true)
     const payload = {
-      label: socialDraft.label.trim(),
+      label,
       value,
       enabled: Boolean(socialDraft.enabled),
     }
@@ -441,8 +446,9 @@ function AdminApp() {
           sort_order: records.socialLinks.length + 1,
         })
     try {
-      const { error } = await query
+      const { data: savedLink, error } = await query.select('id').maybeSingle()
       if (error) throw error
+      if (!savedLink) throw new Error('The social link no longer exists. Refresh the dashboard and try again.')
       notifyPublicSiteChanged('socialLinks')
       setSocialDraft(null)
       notify('Social/contact settings saved.')
