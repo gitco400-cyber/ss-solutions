@@ -5,6 +5,7 @@ import Reveal from './Reveal.jsx'
 function ProjectVisual({ type, title }) {
   const visuals = {
     pdf: { Icon: FileText, label: 'PDF STUDIO PRO', sub: 'DOCUMENT WORKSPACE', code: 'EDIT  ·  CONVERT  ·  ORGANIZE' },
+    'pdf-web': { Icon: FileText, label: 'PDF STUDIO PRO WEB', sub: 'BROWSER PDF WORKSPACE', code: 'VIEW  ·  ANNOTATE  ·  CONVERT' },
     data: { Icon: Database, label: 'DATA UTILITY', sub: 'SMART DATA WORKSPACE', code: 'ORGANIZE  ·  MANAGE  ·  EXPORT' },
     spin: { Icon: CircleDot, label: 'SPIN WHEEL', sub: 'MAKE EVERY CHOICE COUNT', code: 'ADD OPTIONS  ·  SPIN  ·  PICK' },
   }
