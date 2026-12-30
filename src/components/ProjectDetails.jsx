@@ -70,10 +70,10 @@ const projectDetails = {
 
 function ProjectDetails({ projectId }) {
   const [savedProject, setSavedProject] = useState(null)
-  const loading = Boolean(supabase && !projectDetails[projectId] && savedProject?.id !== projectId)
+  const loading = Boolean(supabase && savedProject?.id !== projectId)
 
   useEffect(() => {
-    if (!supabase || projectDetails[projectId]) return undefined
+    if (!supabase) return undefined
     let active = true
     async function loadProject() {
       try {
