@@ -95,7 +95,7 @@ function AdminApp() {
   const [newPassword, setNewPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const recordSaveLock = useRef(false)
-  const projectActionLocks = useRef(new Set())
+  const recordActionLocks = useRef(new Set())
 
   const notify = useCallback((message, type = 'success') => {
     setToast({ message, type })
@@ -351,11 +351,10 @@ function AdminApp() {
 
   async function updateRecord(table, id, updates, message = 'Changes saved.') {
     const isProject = table === 'projects'
-    if (isProject && projectActionLocks.current.has(id)) return
-    if (isProject) {
-      projectActionLocks.current.add(id)
-      setProjectActions((current) => new Set(current).add(id))
-    }
+    const lockKey = `${table}:${id}`
+    if (recordActionLocks.current.has(lockKey)) return
+    recordActionLocks.current.add(lockKey)
+    if (isProject) setProjectActions((current) => new Set(current).add(id))
     try {
       const { error } = await supabase.from(table).update(updates).eq('id', id)
       if (error) throw error
@@ -366,24 +365,24 @@ function AdminApp() {
       notify('The change could not be saved. Please try again.', 'error')
     } finally {
       if (isProject) {
-        projectActionLocks.current.delete(id)
+        recordActionLocks.current.delete(lockKey)
         setProjectActions((current) => {
           const next = new Set(current)
           next.delete(id)
           return next
         })
       }
+      recordActionLocks.current.delete(lockKey)
     }
   }
 
   async function deleteRecord(table, id, name, imageUrl = null) {
     if (!window.confirm(`Delete "${name}"? This cannot be undone.`)) return
     const isProject = table === 'projects'
-    if (isProject && projectActionLocks.current.has(id)) return
-    if (isProject) {
-      projectActionLocks.current.add(id)
-      setProjectActions((current) => new Set(current).add(id))
-    }
+    const lockKey = `${table}:${id}`
+    if (recordActionLocks.current.has(lockKey)) return
+    recordActionLocks.current.add(lockKey)
+    if (isProject) setProjectActions((current) => new Set(current).add(id))
     try {
       const { error } = await supabase.from(table).delete().eq('id', id)
       if (error) throw error
@@ -405,13 +404,14 @@ function AdminApp() {
       notify('The record could not be deleted. Please try again.', 'error')
     } finally {
       if (isProject) {
-        projectActionLocks.current.delete(id)
+        recordActionLocks.current.delete(lockKey)
         setProjectActions((current) => {
           const next = new Set(current)
           next.delete(id)
           return next
         })
       }
+      recordActionLocks.current.delete(lockKey)
     }
   }
 
