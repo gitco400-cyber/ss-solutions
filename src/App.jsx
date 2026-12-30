@@ -189,6 +189,16 @@ function ScrollProgress() {
   return <div aria-hidden="true" className="scroll-progress" ref={progressRef} />
 }
 
+function ChristmasSnowfall() {
+  return (
+    <div aria-hidden="true" className="christmas-snowfall">
+      {Array.from({ length: 22 }, (_, index) => (
+        <span className="christmas-snowflake" key={index} />
+      ))}
+    </div>
+  )
+}
+
 function App() {
   const [publicServices, setPublicServices] = useState(() => services.map((service) => ({
     ...service,
@@ -378,6 +388,7 @@ function App() {
         </div>
       )}
       <ScrollProgress />
+      <ChristmasSnowfall />
       <Header />
       <main id="main-content">
         <section className="hero section-wrap" id="home">
