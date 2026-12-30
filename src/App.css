@@ -1236,3 +1236,58 @@
 }
 
 .projects-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.project-card{height:100%}.project-card-link{height:100%}.project-card-link:hover .project-visual{transform:translateY(-3px)}.project-visual{transition:transform .25s ease,border-color .25s ease}.project-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}.project-info{min-height:100px}.project-tags{min-height:24px}@media(max-width:900px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.projects-grid{grid-template-columns:1fr}.project-visual{height:220px}}
+
+
+/* Seasonal snowfall: decorative only, never intercepts page interaction. */
+.christmas-snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  user-select: none;
+}
+.christmas-snowflake {
+  position: absolute;
+  top: -12px;
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  opacity: var(--snow-opacity);
+  background: rgba(235, 249, 255, .92);
+  box-shadow: 0 0 5px rgba(205, 236, 255, .34);
+  animation: christmas-snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+  will-change: transform;
+}
+.christmas-snowflake:nth-child(1) { --snow-left: 3%; --snow-size: 3px; --snow-opacity: .48; --snow-duration: 17s; --snow-delay: -9s; }
+.christmas-snowflake:nth-child(2) { --snow-left: 8%; --snow-size: 5px; --snow-opacity: .7; --snow-duration: 23s; --snow-delay: -17s; }
+.christmas-snowflake:nth-child(3) { --snow-left: 13%; --snow-size: 2px; --snow-opacity: .42; --snow-duration: 19s; --snow-delay: -5s; }
+.christmas-snowflake:nth-child(4) { --snow-left: 18%; --snow-size: 4px; --snow-opacity: .58; --snow-duration: 26s; --snow-delay: -21s; }
+.christmas-snowflake:nth-child(5) { --snow-left: 23%; --snow-size: 3px; --snow-opacity: .52; --snow-duration: 21s; --snow-delay: -12s; }
+.christmas-snowflake:nth-child(6) { --snow-left: 28%; --snow-size: 5px; --snow-opacity: .64; --snow-duration: 24s; --snow-delay: -3s; }
+.christmas-snowflake:nth-child(7) { --snow-left: 33%; --snow-size: 2px; --snow-opacity: .45; --snow-duration: 18s; --snow-delay: -14s; }
+.christmas-snowflake:nth-child(8) { --snow-left: 38%; --snow-size: 4px; --snow-opacity: .6; --snow-duration: 25s; --snow-delay: -19s; }
+.christmas-snowflake:nth-child(9) { --snow-left: 43%; --snow-size: 3px; --snow-opacity: .5; --snow-duration: 20s; --snow-delay: -7s; }
+.christmas-snowflake:nth-child(10) { --snow-left: 48%; --snow-size: 5px; --snow-opacity: .68; --snow-duration: 27s; --snow-delay: -23s; }
+.christmas-snowflake:nth-child(11) { --snow-left: 53%; --snow-size: 2px; --snow-opacity: .4; --snow-duration: 19s; --snow-delay: -11s; }
+.christmas-snowflake:nth-child(12) { --snow-left: 58%; --snow-size: 4px; --snow-opacity: .57; --snow-duration: 22s; --snow-delay: -16s; }
+.christmas-snowflake:nth-child(13) { --snow-left: 63%; --snow-size: 3px; --snow-opacity: .5; --snow-duration: 18s; --snow-delay: -4s; }
+.christmas-snowflake:nth-child(14) { --snow-left: 68%; --snow-size: 5px; --snow-opacity: .66; --snow-duration: 26s; --snow-delay: -20s; }
+.christmas-snowflake:nth-child(15) { --snow-left: 73%; --snow-size: 2px; --snow-opacity: .43; --snow-duration: 21s; --snow-delay: -8s; }
+.christmas-snowflake:nth-child(16) { --snow-left: 78%; --snow-size: 4px; --snow-opacity: .59; --snow-duration: 24s; --snow-delay: -13s; }
+.christmas-snowflake:nth-child(17) { --snow-left: 83%; --snow-size: 3px; --snow-opacity: .51; --snow-duration: 17s; --snow-delay: -2s; }
+.christmas-snowflake:nth-child(18) { --snow-left: 88%; --snow-size: 5px; --snow-opacity: .67; --snow-duration: 25s; --snow-delay: -18s; }
+.christmas-snowflake:nth-child(19) { --snow-left: 93%; --snow-size: 2px; --snow-opacity: .4; --snow-duration: 20s; --snow-delay: -10s; }
+.christmas-snowflake:nth-child(20) { --snow-left: 98%; --snow-size: 4px; --snow-opacity: .56; --snow-duration: 23s; --snow-delay: -15s; }
+.christmas-snowflake:nth-child(21) { --snow-left: 31%; --snow-size: 2px; --snow-opacity: .36; --snow-duration: 29s; --snow-delay: -25s; }
+.christmas-snowflake:nth-child(22) { --snow-left: 81%; --snow-size: 3px; --snow-opacity: .44; --snow-duration: 28s; --snow-delay: -22s; }
+@keyframes christmas-snow-fall {
+  0% { transform: translate3d(0, -5vh, 0); }
+  50% { transform: translate3d(16px, 52vh, 0); }
+  100% { transform: translate3d(-10px, 108vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snowfall { display: none; }
+}
