@@ -120,7 +120,30 @@ function AdminApp() {
       const settings = Object.fromEntries(settingsResult.data.map((setting) => [setting.key, setting.value]))
       setRecords({
         services: servicesResult.data,
-        projects: projectsResult.data,
+        projects: (() => {
+          const savedProjects = projectsResult.data ?? []
+          const hasPdfWeb = savedProjects.some((project) => {
+            const title = String(project.title ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+            return project.id === 'pdf-studio-pro-web' || project.slug === 'pdf-studio-pro-web' || title === 'pdf-studio-pro-web'
+          })
+          return hasPdfWeb ? savedProjects : [
+            ...savedProjects,
+            {
+              id: null,
+              _featuredPlaceholder: true,
+              title: 'PDF Studio Pro — Web',
+              category: 'Web-based PDF software',
+              description: 'A browser-based PDF workspace developed by SS Solutions for viewing, annotating, organizing, and converting PDF documents.',
+              type: 'pdf-web',
+              tags: ['Web Application', 'PDF Tools', 'Document Conversion'],
+              image_url: null,
+              project_url: null,
+              is_published: true,
+              is_demo: false,
+              sort_order: 2,
+            },
+          ]
+        })(),
         inquiries: inquiriesResult.data,
         socialLinks: socialsResult.data,
       })
@@ -695,7 +718,9 @@ function RecordManager({ kind, records, editor, setEditor, saving, projectAction
         : { title: '', description: '', icon: 'Code2', is_active: true } })
       return
     }
-    setEditor({ kind, record: { ...record, tags: Array.isArray(record.tags) ? record.tags.join(', ') : '' } })
+    const editableRecord = { ...record, tags: Array.isArray(record.tags) ? record.tags.join(', ') : '' }
+    if (record._featuredPlaceholder) delete editableRecord.id
+    setEditor({ kind, record: editableRecord })
   }
 
   return (
@@ -713,11 +738,11 @@ function RecordManager({ kind, records, editor, setEditor, saving, projectAction
             const busy = isProject && projectActions.has(record.id)
             const active = isProject ? record.is_published : record.is_active
             return (
-              <tr key={record.id}>
+              <tr key={record.id ?? record.title}>
                 <td><strong>{record.title}</strong>{isProject && record.image_url && <a className="admin-inline-link" href={record.image_url} rel="noreferrer" target="_blank">View image</a>}</td>
                 <td>{isProject ? record.category : record.description}</td>
-                <td><button className={`admin-status-toggle${active ? ' enabled' : ''}`} disabled={busy || saving} onClick={() => onUpdate(record, { [isProject ? 'is_published' : 'is_active']: !active })} type="button">{busy ? 'Saving…' : active ? 'Published' : 'Hidden'}</button></td>
-                <td className="admin-row-actions"><button aria-label={`Edit ${record.title}`} disabled={busy || saving} onClick={() => startEdit(record)} type="button">Edit</button><button aria-label={`Delete ${record.title}`} className="danger" disabled={busy || saving} onClick={() => onDelete(record)} type="button">{busy ? 'Deleting…' : <Trash2 size={15} />}</button></td>
+                <td><button className={`admin-status-toggle${active ? ' enabled' : ''}`} disabled={busy || saving || record._featuredPlaceholder} onClick={() => onUpdate(record, { [isProject ? 'is_published' : 'is_active']: !active })} type="button">{busy ? 'Saving…' : active ? 'Published' : 'Hidden'}</button></td>
+                <td className="admin-row-actions"><button aria-label={`Edit ${record.title}`} disabled={busy || saving} onClick={() => startEdit(record)} type="button">Edit</button><button aria-label={`Delete ${record.title}`} className="danger" disabled={busy || saving || record._featuredPlaceholder} onClick={() => onDelete(record)} type="button">{busy ? 'Deleting…' : <Trash2 size={15} />}</button></td>
               </tr>
             )
             })}
