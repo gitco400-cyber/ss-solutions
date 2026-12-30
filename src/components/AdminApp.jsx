@@ -257,6 +257,7 @@ function AdminApp() {
           type: editor.record.type || 'studio',
           tags: String(editor.record.tags ?? '').split(',').map((tag) => tag.trim()).filter(Boolean),
           image_url: editor.record.image_url || null,
+          project_url: editor.record.project_url?.trim() || null,
           is_published: Boolean(editor.record.is_published),
           is_demo: Boolean(editor.record.is_demo),
           sort_order: Number(editor.record.sort_order) || records.projects.length + 1,
@@ -690,7 +691,7 @@ function RecordManager({ kind, records, editor, setEditor, saving, projectAction
   function startEdit(record = null) {
     if (!record) {
       setEditor({ kind, record: isProject
-        ? { title: '', category: '', description: '', type: 'studio', tags: '', image_url: '', is_published: false, is_demo: false }
+        ? { title: '', category: '', description: '', type: 'studio', tags: '', image_url: '', project_url: '', is_published: false, is_demo: false }
         : { title: '', description: '', icon: 'Code2', is_active: true } })
       return
     }
@@ -744,6 +745,7 @@ function RecordForm({ editor, setEditor, isProject, saving, operationMessage, on
           <>
             <label>Visual type<select disabled={saving} onChange={(event) => change('type', event.target.value)} value={record.type}><option value="commerce">Commerce</option><option value="analytics">Analytics</option><option value="studio">Studio</option></select></label>
             <label>Tags, separated by commas<input disabled={saving} onChange={(event) => change('tags', event.target.value)} value={record.tags} /></label>
+            <label className="wide">Live project URL (optional)<input autoComplete="url" disabled={saving} onChange={(event) => change('project_url', event.target.value)} placeholder="https://your-published-project.example" type="url" value={record.project_url ?? ''} /><small>Add this when the project is published. The public card and detail page will then show a separate Open Web App button.</small></label>
             <label className="wide">Project image<input accept=".avif,.gif,.jpg,.jpeg,.png,.webp" disabled={saving} onChange={(event) => setEditor({ ...editor, file: event.target.files?.[0] ?? null, removeImage: false })} type="file" /><small>Optional JPG, PNG, WebP, GIF, or AVIF image, up to 5 MB. Uploading a replacement removes the old image after the project saves.</small></label>
             {record.image_url && (
               <div className="wide">
