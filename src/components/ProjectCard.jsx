@@ -41,7 +41,10 @@ function ProjectCard({ id, number, title, category, description, type, tags = []
         <div className="project-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         <span className="project-card-cta">Explore project <ArrowUpRight size={14} /></span>
       </a>
-      {projectUrl && <a className="project-card-live-link" href={projectUrl} rel="noopener noreferrer" target="_blank">Open web app <ArrowUpRight size={14} /></a>}
+      {(type === 'pdf-web' || projectUrl) && (projectUrl
+        ? <a className="project-card-live-link" href={projectUrl} rel="noopener noreferrer" target="_blank">Open Web App <ArrowUpRight size={14} /></a>
+        : <span aria-disabled="true" className="project-card-live-link is-unavailable" title="The web app link will be added after publishing">Open Web App <ArrowUpRight size={14} /></span>
+      )}
     </Reveal>
   )
 }
