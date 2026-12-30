@@ -8,3 +8,5 @@
 .project-detail-logo{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.22))}
 .project-detail-brand{gap:13px}
 .project-detail-footer .project-detail-logo{width:44px;height:44px;flex-basis:44px}
+
+.project-detail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:32px}.project-detail-actions .project-detail-back-button{margin-top:0}.project-detail-live-button{display:inline-flex;align-items:center;gap:9px;padding:13px 16px;border:1px solid rgba(85,217,187,.36);border-radius:9px;color:#07110e;background:linear-gradient(105deg,#5ce1c4,#a4ead9);text-decoration:none;font-size:11px;font-weight:700}.project-detail-live-button:hover{filter:brightness(1.06)}
