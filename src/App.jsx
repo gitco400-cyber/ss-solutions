@@ -8,6 +8,8 @@ import {
   Cpu,
   Gauge,
   Globe2,
+  Grid2X2,
+  List,
   LayoutDashboard,
   LifeBuoy,
   Megaphone,
@@ -211,6 +213,7 @@ function App() {
     icon: serviceIcons[service.icon] ?? Code2,
   })))
   const [publicProjects, setPublicProjects] = useState(projects)
+  const [projectView, setProjectView] = useState('grid')
   const [socialLinks, setSocialLinks] = useState(() => getDefaultSocialLinks(siteConfig))
   const [content, setContent] = useState(defaultContent)
   const [seo, setSeo] = useState({ title: 'SS Solutions | PDF Studio Pro — All-in-One PDF Editor', description: siteConfig.tagline })
@@ -477,8 +480,13 @@ function App() {
               ? 'Explore the software and digital products we are building at SS Solutions.'
               : 'A closer look at selected software, applications, and digital work from SS Solutions.'}
           />
-          <div className="projects-grid">
-            {publicProjects.map((project, index) => <ProjectCard key={project.id ?? project.number} {...project} index={index} />)}
+          <div className="projects-view-controls" role="group" aria-label="Project display">
+            <span className="projects-view-label">View</span>
+            <button aria-pressed={projectView === 'grid'} className={projectView === 'grid' ? 'is-active' : ''} onClick={() => setProjectView('grid')} type="button"><Grid2X2 size={16} /> Grid</button>
+            <button aria-pressed={projectView === 'details'} className={projectView === 'details' ? 'is-active' : ''} onClick={() => setProjectView('details')} type="button"><List size={16} /> Details</button>
+          </div>
+          <div className={`projects-grid${projectView === 'details' ? ' is-details-view' : ''}`}>
+            {publicProjects.map((project, index) => <ProjectCard key={project.id ?? project.number} {...project} viewMode={projectView} index={index} />)}
           </div>
           
         </section>
