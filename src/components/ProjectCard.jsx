@@ -22,7 +22,7 @@ function ProjectVisual({ type, title }) {
   )
 }
 
-function ProjectCard({ id, number, title, category, description, type, tags = [], image_url: imageUrl, status = 'Project', index = 0 }) {
+function ProjectCard({ id, number, title, category, description, type, tags = [], image_url: imageUrl, project_url: projectUrl, status = 'Project', index = 0 }) {
   const [imageFailed, setImageFailed] = useState(false)
   const fallbackPreview = type === 'pdf' ? `${import.meta.env.BASE_URL}projects/pdf-studio-pro-preview.svg` : type === 'data' ? `${import.meta.env.BASE_URL}projects/data-management-utility-preview.svg` : type === 'spin' ? `${import.meta.env.BASE_URL}projects/spin-wheel-app-preview.svg` : null
   const previewImage = imageUrl || fallbackPreview
@@ -40,6 +40,7 @@ function ProjectCard({ id, number, title, category, description, type, tags = []
         <div className="project-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         <span className="project-card-cta">Explore project <ArrowUpRight size={14} /></span>
       </a>
+      {projectUrl && <a className="project-card-live-link" href={projectUrl} rel="noopener noreferrer" target="_blank">Open web app <ArrowUpRight size={14} /></a>}
     </Reveal>
   )
 }
