@@ -53,7 +53,7 @@ const projectDetails = {
 
 function ProjectDetails({ projectId }) {
   const [savedProject, setSavedProject] = useState(null)
-  const [loading, setLoading] = useState(Boolean(supabase && !projectDetails[projectId]))
+  const loading = Boolean(supabase && !projectDetails[projectId] && savedProject?.id !== projectId)
 
   useEffect(() => {
     if (!supabase || projectDetails[projectId]) return undefined
@@ -67,11 +67,10 @@ function ProjectDetails({ projectId }) {
           .eq('is_published', true)
           .maybeSingle()
         if (error) throw error
-        if (active) setSavedProject(data)
+        if (active) setSavedProject({ id: projectId, data })
       } catch {
-        if (active) setSavedProject(null)
+        if (active) setSavedProject({ id: projectId, data: null })
       } finally {
-        if (active) setLoading(false)
       }
     }
     void loadProject()
@@ -79,31 +78,32 @@ function ProjectDetails({ projectId }) {
   }, [projectId])
 
   const template = projectDetails[projectId]
-  const project = template ? template : savedProject ? {
+  const currentSavedProject = savedProject?.id === projectId ? savedProject.data : null
+  const project = template ? template : currentSavedProject ? {
     number: 'PROJECT',
-    title: savedProject.title,
-    category: savedProject.category,
+    title: currentSavedProject.title,
+    category: currentSavedProject.category,
     status: 'Project',
-    intro: savedProject.description,
-    description: savedProject.description,
+    intro: currentSavedProject.description,
+    description: currentSavedProject.description,
     icon: FileText,
     accent: 'studio',
-    overview: savedProject.description,
-    features: (savedProject.tags ?? []).map((tag) => [tag, 'A project area maintained in the SS Solutions admin dashboard.']),
+    overview: currentSavedProject.description,
+    features: (currentSavedProject.tags ?? []).map((tag) => [tag, 'A project area maintained in the SS Solutions admin dashboard.']),
     stack: [],
     note: 'Project information is maintained by SS Solutions.',
-    image_url: savedProject.image_url,
+    image_url: currentSavedProject.image_url,
   } : null
   if (!project && loading) return <main className="project-detail-page"><p>Loading project…</p></main>
   if (!project) return <main className="project-detail-page"><a className="project-back-link" href={`${import.meta.env.BASE_URL}#work`}><ArrowLeft size={16} /> Back to SS Solutions</a><h1>Project not found</h1><p>This project may be unpublished or may have moved.</p></main>
-  const displayProject = savedProject ? {
+  const displayProject = currentSavedProject ? {
     ...project,
-    title: savedProject.title || project.title,
-    category: savedProject.category || project.category,
-    description: savedProject.description || project.description,
-    intro: savedProject.description || project.intro,
-    overview: savedProject.description || project.overview,
-    image_url: savedProject.image_url || project.image_url,
+    title: currentSavedProject.title || project.title,
+    category: currentSavedProject.category || project.category,
+    description: currentSavedProject.description || project.description,
+    intro: currentSavedProject.description || project.intro,
+    overview: currentSavedProject.description || project.overview,
+    image_url: currentSavedProject.image_url || project.image_url,
   } : project
   const Icon = displayProject.icon
   return (
