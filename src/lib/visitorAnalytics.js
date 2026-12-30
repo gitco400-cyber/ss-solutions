@@ -107,6 +107,10 @@ export async function recordCurrentVisit() {
   })
 }
 
+export function getOrCreateAnalyticsVisitorId() {
+  return getOrCreateStorageId(window.localStorage, visitorStorageKey)
+}
+
 export function getAnalyticsVisitorId() {
   try {
     return window.localStorage.getItem(visitorStorageKey)
