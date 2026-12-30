@@ -277,7 +277,6 @@ function App() {
                   || title === featured.id
                   || aliases.includes(title)
                   || aliases.includes(compact)
-                  || item.type === featured.type
                 if (matches) matchedProjectIds.add(item.id)
                 return matches
               })
