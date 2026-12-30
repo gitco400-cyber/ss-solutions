@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   clearAnalyticsIdentity,
   getOrCreateAnalyticsVisitorId,
+  getAnalyticsVisitorId,
   readAnalyticsConsent,
   recordCurrentVisit,
   registerAnalyticsConsent,

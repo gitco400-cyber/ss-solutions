@@ -4,7 +4,7 @@ import {
   type VisitorVisit,
 } from './handler.ts'
 
-const origin = 'https://gitco200-cyber.github.io'
+const origin = 'https://ss-solutions.gitco400.workers.dev'
 const visitorId = '00000000-0000-4000-8000-000000000001'
 const sessionId = '00000000-0000-4000-8000-000000000002'
 const visitId = '00000000-0000-4000-8000-000000000003'

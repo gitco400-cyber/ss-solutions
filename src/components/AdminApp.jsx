@@ -172,8 +172,8 @@ function AdminApp() {
               || project.slug === featured.id
               || featured.aliases.includes(title)
               || featured.aliases.includes(compact(project.title))
-          })).map(({ aliases, ...project }) => ({
-            ...project,
+          })).map((featured) => ({
+            ...Object.fromEntries(Object.entries(featured).filter(([key]) => key !== 'aliases')),
             id: null,
             _featuredPlaceholder: true,
             image_url: null,

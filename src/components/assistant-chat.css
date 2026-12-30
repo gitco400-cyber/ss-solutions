@@ -6,7 +6,7 @@
 .assistant-head button { background: none; border: 0; color: var(--muted); cursor: pointer; }
 .assistant-list { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .assistant-msg { margin: 0; max-width: 85%; padding: 10px 13px; border-radius: 14px; font-size: .92rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-.assistant-msg.assistant { align-self: flex-start; background: var(--glass-surface-soft); border: 1px solid var(--line); }
+.assistant-msg.assistant-bot { align-self: flex-start; background: var(--glass-surface-soft); border: 1px solid var(--line); }
 .assistant-msg.user { align-self: flex-end; background: var(--teal); color: #06201a; }
 :root[data-theme="light"] .assistant-msg.user { color: #fff; }
 .assistant-msg.typing { color: var(--muted); }

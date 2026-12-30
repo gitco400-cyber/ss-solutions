@@ -49,7 +49,8 @@ const hmacKey = await crypto.subtle.importKey(
   ['sign'],
 )
 const allowedOrigins = new Set([
-  'https://gitco200-cyber.github.io',
+  'https://gitco400-cyber.github.io',
+  'https://ss-solutions.gitco400.workers.dev',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
 ])
