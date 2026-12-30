@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowUpRight, CheckCircle2, CircleDot, Database, FileText, ShieldCheck, Sparkles } from 'lucide-react'
+import { supabase } from '../lib/supabase.js'
 import './project-details.css'
 
 const projectDetails = {
@@ -50,9 +52,60 @@ const projectDetails = {
 }
 
 function ProjectDetails({ projectId }) {
-  const project = projectDetails[projectId]
-  if (!project) return <main className="project-detail-page"><a className="project-back-link" href={`${import.meta.env.BASE_URL}#work`}><ArrowLeft size={16} /> Back to SS Solutions</a><h1>Project not found</h1><p>This project page may have moved.</p></main>
-  const Icon = project.icon
+  const [savedProject, setSavedProject] = useState(null)
+  const [loading, setLoading] = useState(Boolean(supabase && !projectDetails[projectId]))
+
+  useEffect(() => {
+    if (!supabase || projectDetails[projectId]) return undefined
+    let active = true
+    async function loadProject() {
+      try {
+        const { data, error } = await supabase
+          .from('projects')
+          .select('id, title, category, description, type, tags, image_url, is_published')
+          .eq('id', projectId)
+          .eq('is_published', true)
+          .maybeSingle()
+        if (error) throw error
+        if (active) setSavedProject(data)
+      } catch {
+        if (active) setSavedProject(null)
+      } finally {
+        if (active) setLoading(false)
+      }
+    }
+    void loadProject()
+    return () => { active = false }
+  }, [projectId])
+
+  const template = projectDetails[projectId]
+  const project = template ? template : savedProject ? {
+    number: 'PROJECT',
+    title: savedProject.title,
+    category: savedProject.category,
+    status: 'Project',
+    intro: savedProject.description,
+    description: savedProject.description,
+    icon: FileText,
+    accent: 'studio',
+    overview: savedProject.description,
+    features: (savedProject.tags ?? []).map((tag) => [tag, 'A project area maintained in the SS Solutions admin dashboard.']),
+    stack: [],
+    note: 'Project information is maintained by SS Solutions.',
+    image_url: savedProject.image_url,
+  } : null
+  if (!project && loading) return <main className="project-detail-page"><p>Loading project…</p></main>
+  if (!project) return <main className="project-detail-page"><a className="project-back-link" href={`${import.meta.env.BASE_URL}#work`}><ArrowLeft size={16} /> Back to SS Solutions</a><h1>Project not found</h1><p>This project may be unpublished or may have moved.</p></main>
+  const displayProject = savedProject ? {
+    ...project,
+    title: savedProject.title || project.title,
+    category: savedProject.category || project.category,
+    description: savedProject.description || project.description,
+    intro: savedProject.description || project.intro,
+    overview: savedProject.description || project.overview,
+    image_url: savedProject.image_url || project.image_url,
+  } : project
+  const Icon = displayProject.icon
   return (
     <main className={`project-detail-page detail-${project.accent}`}>
       <div className="project-detail-topbar">
@@ -62,15 +115,17 @@ function ProjectDetails({ projectId }) {
       <section className="project-detail-hero">
         <div className="project-detail-copy">
           <span className="project-detail-eyebrow">PROJECT {project.number} <i /> {project.category}</span>
-          <span className={`project-detail-status ${project.status === 'In Development' ? 'is-progress' : ''}`}>{project.status}</span>
-          <h1>{project.title}</h1>
-          <p className="project-detail-intro">{project.intro}</p>
-          <p className="project-detail-description">{project.description}</p>
+          <span className={`project-detail-status ${project.status === 'In Development' ? 'is-progress' : ''}`}>{displayProject.status}</span>
+          <h1>{displayProject.title}</h1>
+          <p className="project-detail-intro">{displayProject.intro}</p>
+          <p className="project-detail-description">{displayProject.description}</p>
           <a className="project-detail-back-button" href={`${import.meta.env.BASE_URL}#work`}><ArrowLeft size={16} /> Back to all projects</a>
         </div>
         <div className="project-detail-art" aria-hidden="true">
           <div className="detail-art-glow" />
-          {projectId === 'pdf-studio-pro'
+          {displayProject.image_url
+            ? <img className="project-detail-preview-image" src={displayProject.image_url} alt={`${displayProject.title} project preview`} />
+            : projectId === 'pdf-studio-pro'
             ? <img className="pdf-studio-detail-image" src={`${import.meta.env.BASE_URL}projects/pdf-studio-pro-preview.svg`} alt="PDF Studio Pro document editing workspace preview" />
             : projectId === 'data-management-utility'
               ? <img className="project-detail-preview-image" src={`${import.meta.env.BASE_URL}projects/data-management-utility-preview.svg`} alt="Data Management Utility data search and file comparison dashboard preview" />
@@ -95,16 +150,16 @@ function ProjectDetails({ projectId }) {
       )}
       <section className="project-detail-content">
         <div className="detail-section-heading"><span>02 / OVERVIEW</span><h2>Built with a clear <em>purpose.</em></h2></div>
-        <div className="detail-overview"><p>{project.overview}</p><div className="detail-purpose-card"><Sparkles size={20} /><span>THE IDEA</span><strong>{project.intro}</strong></div></div>
+        <div className="detail-overview"><p>{displayProject.overview}</p><div className="detail-purpose-card"><Sparkles size={20} /><span>THE IDEA</span><strong>{project.intro}</strong></div></div>
       </section>
       <section className="project-detail-content detail-features-section">
         <div className="detail-section-heading"><span>03 / KEY AREAS</span><h2>What it brings <em>together.</em></h2></div>
-        <div className="detail-feature-grid">{project.features.map(([title, description], index) => <article className="detail-feature" key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
+        <div className="detail-feature-grid">{displayProject.features.map(([title, description], index) => <article className="detail-feature" key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
       </section>
       <section className="project-detail-content detail-stack-section">
         <div className="detail-section-heading"><span>04 / PROJECT DETAILS</span><h2>Tools & <em>direction.</em></h2></div>
-        <div className="detail-stack-list">{project.stack.map((item) => <span key={item}><CheckCircle2 size={15} />{item}</span>)}</div>
-        <p className="detail-project-note"><ShieldCheck size={17} />{project.note}</p>
+        <div className="detail-stack-list">{displayProject.stack.map((item) => <span key={item}><CheckCircle2 size={15} />{item}</span>)}</div>
+        <p className="detail-project-note"><ShieldCheck size={17} />{displayProject.note}</p>
       </section>
       <footer className="project-detail-footer"><a className="project-detail-brand" href={`${import.meta.env.BASE_URL}#home`}><img className="project-detail-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="SS Solutions logo" /><span>SS SOLUTIONS<small>SOFTWARE & DIGITAL</small></span></a><a href={`${import.meta.env.BASE_URL}#work`}>Explore other projects <ArrowUpRight size={15} /></a><span>© {new Date().getFullYear()} SS Solutions</span></footer>
     </main>
