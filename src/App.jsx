@@ -274,7 +274,11 @@ function App() {
                 ? ['data-search-utility', 'data-management-utility']
                 : featured.type === 'spin'
                   ? ['spinwheelapp', 'spin-wheel-app']
-                  : ['pdf-studio-pro']
+                  : featured.type === 'pdf-web'
+                    ? ['pdf-studio-pro-web', 'pdf-studio-pro-browser']
+                    : featured.type === 'pdf'
+                      ? ['pdf-studio-pro', 'pdf-studio-pro-windows', 'pdf-studio-pro-desktop']
+                      : []
               const saved = data.find((item) => {
                 const title = slugify(item.title)
                 const compact = compactTitle(item.title)
