@@ -1289,5 +1289,9 @@
   100% { transform: translate3d(-10px, 108vh, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .christmas-snowfall { display: none; }
+  /* Keep the seasonal effect visible without changing other accessibility settings. */
+  .christmas-snowfall { display: block; }
+  .christmas-snowfall .christmas-snowflake {
+    animation: christmas-snow-fall var(--snow-duration) linear var(--snow-delay) infinite !important;
+  }
 }
