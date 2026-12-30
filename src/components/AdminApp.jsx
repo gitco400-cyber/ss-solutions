@@ -122,27 +122,66 @@ function AdminApp() {
         services: servicesResult.data,
         projects: (() => {
           const savedProjects = projectsResult.data ?? []
-          const hasPdfWeb = savedProjects.some((project) => {
-            const title = String(project.title ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-            return project.id === 'pdf-studio-pro-web' || project.slug === 'pdf-studio-pro-web' || title === 'pdf-studio-pro-web'
-          })
-          return hasPdfWeb ? savedProjects : [
-            ...savedProjects,
+          const featuredProjects = [
             {
-              id: null,
-              _featuredPlaceholder: true,
+              id: 'pdf-studio-pro',
+              title: 'PDF Studio Pro',
+              category: 'Windows desktop software',
+              description: 'An all-in-one Windows PDF workspace for viewing, editing, annotating, converting, and managing documents.',
+              type: 'pdf',
+              tags: ['Windows', 'PDF Editing', 'Document Tools'],
+              sort_order: 1,
+              aliases: ['pdf-studio-pro'],
+            },
+            {
+              id: 'pdf-studio-pro-web',
               title: 'PDF Studio Pro — Web',
               category: 'Web-based PDF software',
               description: 'A browser-based PDF workspace developed by SS Solutions for viewing, annotating, organizing, and converting PDF documents.',
               type: 'pdf-web',
               tags: ['Web Application', 'PDF Tools', 'Document Conversion'],
-              image_url: null,
-              project_url: null,
-              is_published: true,
-              is_demo: false,
               sort_order: 2,
+              aliases: ['pdf-studio-pro-web'],
+            },
+            {
+              id: 'data-management-utility',
+              title: 'Data Management Utility',
+              category: 'Desktop utility',
+              description: 'A practical utility project focused on making everyday data handling and organization easier.',
+              type: 'data',
+              tags: ['Data Management', 'Productivity', 'Utility'],
+              sort_order: 3,
+              aliases: ['data-management-utility', 'data-search-utility'],
+            },
+            {
+              id: 'spin-wheel-app',
+              title: 'Spin Wheel App',
+              category: 'Android application',
+              description: 'A customizable spin wheel app for random picks, quick decisions, and interactive use.',
+              type: 'spin',
+              tags: ['Android', 'Python', 'Interactive App'],
+              sort_order: 4,
+              aliases: ['spin-wheel-app', 'spinwheelapp'],
             },
           ]
+          const normalize = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+          const compact = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '')
+          const placeholders = featuredProjects.filter((featured) => !savedProjects.some((project) => {
+            const title = normalize(project.title)
+            return project.id === featured.id
+              || project.slug === featured.id
+              || featured.aliases.includes(title)
+              || featured.aliases.includes(compact(project.title))
+          })).map(({ aliases, ...project }) => ({
+            ...project,
+            id: null,
+            _featuredPlaceholder: true,
+            image_url: null,
+            project_url: null,
+            is_published: true,
+            is_demo: false,
+          }))
+          return [...savedProjects, ...placeholders]
         })(),
         inquiries: inquiriesResult.data,
         socialLinks: socialsResult.data,
